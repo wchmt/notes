@@ -1,0 +1,60 @@
+{% extends "base.html" %} 
+<!-- This tells Jinja to use 'base.html' as the base template.
+     The current template (home.html) - atm the title in base.html is "Home" - will fill in or override
+     blocks defined in 'base.html'. -->
+
+{% block title %}Sign Up{% endblock %}
+<!-- This overrides the 'title' block defined in 'base.html' (which atm is "Home") with "Sign Up",
+ so the page’s <title> becomes "Sign Up" instead of "Home". -->
+
+{% block content %}
+<form method="POST">
+    <h3 align="center">Sign Up</h3>
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email"
+        class="form-control"
+        id="email"
+        name="email"
+        placeholder="Enter Email Address"
+        />
+    </div>
+
+    <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input type="text"
+        class="form-control"
+        id="firstName"
+        name="firstName" 
+        placeholder="Enter First Name"
+        />
+    </div>
+
+    <div class="form-group">
+        <label for="password1">Password</label>
+        <input type="password"
+        class="form-control"
+        id="password1"
+        name="password1"
+        placeholder="Enter Password"
+        />
+    </div>
+
+    <div class="form-group">
+        <label for="password2">Password (Confirm)</label>
+        <input type="password"
+        class="form-control"
+        id="password2"
+        name="password2"
+        placeholder="Confirm Password"
+        />
+    </div>
+
+<br /> <!--Break line-->
+<button type="submit" class="btn btn-primary">Submit
+
+</button>
+
+</form>
+
+{% endblock %}

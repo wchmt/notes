@@ -1,0 +1,138 @@
+<!DOCTYPE html> <!-- Tells browser this is an HTML5 document -->
+<html>
+    <head>
+    <meta charset="utf-8" /> <!-- Sets character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Makes layout responsive -->
+
+    <!--link (1st):
+            rel (relationship): declares this is a stylesheet - applies styling from the "href"
+            href: loads Bootstrap 4.4.1 from CDN for layout, components, responsive design
+            integrity: ensures file hasn't been tampered with (subresource integrity)
+            crossorigin: allows secure fetching from external origin without sharing private info e.g.
+            cookies or authentication info etc-->
+    <link
+        rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" 
+        crossorigin="anonymous" 
+    />
+
+    <!--link (2nd):
+            rel: declares this is a stylesheet
+            href: loads Font Awesome 4.7.0 from CDN for icon fonts (e.g., social/media icons)
+            crossorigin: allows secure fetching from external origin-->
+
+    <link
+        rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+        integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN"
+        crossorigin="anonymous"
+    />
+    <!-- title comment:
+        Sets the page title using a Jinja2 block.
+        block title  allows child templates to override "Home" with a custom title.
+            endblock  closes the block.-->
+    <title>{% block title %}Home{% endblock %}</title>  
+    </head>
+    <body>
+
+        <!-- Navigation bar using Bootstrap styling -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <!-- Hamburger [☰] menu button for small screens -->
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbar"
+            >
+
+                <!-- Icon inside the hamburger button -->
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Collapsible menu area (expands or collapses) -->
+            <div class="collapse navbar-collapse" id="navbar">
+                <!-- Nav items inside the menu -->  
+                <div class="navbar-nav">
+                    {% if user.is_authenticated %}
+                        <a class="nav-item nav-link" id="home" href="/">Home</a>
+                        <a class="nav-item nav-link" href="/logout">Logout</a>
+                    {% else %}
+                        <a class="nav-item nav-link" id="login" href="/login">Login</a>
+                        <a class="nav-item nav-link" id="signUp" href="/sign-up">Sign Up</a>
+                    {% endif%}
+            
+                </div>
+            </div>
+        </nav>
+        <!-- Display flash messages (like alerts or notifications) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    {% if category == 'error' %}
+                        <!-- Error alert box (shown if message category is 'error') -->
+                        <div class="alert alert-danger alert-dismissable fade show" role="alert">
+                            {{ message }} <!-- Display the actual message text -->
+                            <button type="button" class="close" data-dismiss="alert">
+                                <span aria-hidden="true">&times;</span> <!-- "×" icon to close the alert -->
+                            </button>
+                        </div>
+                    {% else %}
+                        <!-- Success alert box (shown for non-error messages) -->
+                        <div class="alert alert-success alert-dismissable fade show" role="alert">
+                            {{ message }} <!-- Display the actual message text -->
+                            <button type="button" class="close" data-dismiss="alert">
+                                <span aria-hidden="true">&times;</span> <!-- "×" icon to close the alert -->
+                            </button>
+                        </div>
+                    {% endif %} 
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <!-- Main page content will be inserted here from child templates -->
+        <div class="container">{% block content %} {% endblock %}</div>
+
+        <!-- jQuery library for DOM manipulation and Bootstrap JS dependency -->
+        <script
+            src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+            integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+            crossorigin="anonymous"
+        >
+        </script>
+
+        <!-- Popper.js is used for positioning elements like tooltips and dropdowns (required by Bootstrap) -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+            integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+            crossorigin="anonymous"
+        >
+        </script>
+
+        <!-- Bootstrap 4 JavaScript for UI components like modals, dropdowns, etc. -->
+        <script
+            src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+            crossorigin="anonymous"
+        >
+        </script>
+
+        <!-- Jinja2 block: allows child templates to insert their own JavaScript code -->
+        {% block javascript %}
+            <script type="text/javascript">
+
+                // Function to send a POST request to delete a note by its ID
+                function deleteNote(noteId) {
+                    fetch("/delete-note", {
+                        method: "POST",
+                        body: JSON.stringify({ noteId: noteId }),
+                    }).then((_res) => {      // After deletion, redirect to home page
+                        window.location.href = "/";
+                    });
+                    }
+            </script>
+        {% endblock %}
+
+    </body>
+
+</html>   
